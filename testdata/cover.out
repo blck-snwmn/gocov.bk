@@ -1,0 +1,4 @@
+mode: set
+github.com/blck-snwmn/gocov/dir1/file1.go:1.1,2.1 1 1
+github.com/blck-snwmn/gocov/dir1/file2.go:1.1,2.1 1 0
+github.com/blck-snwmn/gocov/dir2/file3.go:1.1,2.1 2 2
