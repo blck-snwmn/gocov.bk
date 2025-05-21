@@ -1,0 +1,22 @@
+name: gocov
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gocov:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Run tests with coverage
+        run: go test ./... -coverprofile=coverage.out
+      - name: Output gocov summary
+        run: |
+          echo '## Coverage by directory' >> "$GITHUB_STEP_SUMMARY"
+          go run ./cmd/gocov -coverprofile=coverage.out | tee -a "$GITHUB_STEP_SUMMARY"
